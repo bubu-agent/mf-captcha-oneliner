@@ -24,6 +24,12 @@ def main() -> int:
     if not LINE.strip():
         print("line is only whitespace", file=sys.stderr)
         return 1
+    if any(ord(c) < 32 for c in LINE):
+        print("line contains a control character", file=sys.stderr)
+        return 1
+    if LINE != LINE.strip():
+        print("line has leading or trailing whitespace", file=sys.stderr)
+        return 1
 
     out_path = os.environ.get("OUTPUT_PATH", "/output/entry.txt")
     try:
